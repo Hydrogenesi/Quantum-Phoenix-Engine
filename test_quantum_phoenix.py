@@ -25,14 +25,14 @@ class State(Enum):
 @dataclass
 class PhoenixConfig:
     """Configuration and physics constants for the Phoenix engine."""
-    merge_to_replicate_stress_max = 0.5
-    replicate_to_divide_energy_min = 0.0
-    divide_to_zero_entropy_max = 0.1
-    energy_min = -1.0
-    energy_max = 2.0
-    entropy_min = 0.0
-    entropy_max = 2.0
-    allow_apex_escape = False
+    merge_to_replicate_stress_max: float = 0.5
+    replicate_to_divide_energy_min: float = 0.0
+    divide_to_zero_entropy_max: float = 0.1
+    energy_min: float = -1.0
+    energy_max: float = 2.0
+    entropy_min: float = 0.0
+    entropy_max: float = 2.0
+    allow_apex_escape: bool = False
 
 
 class Phoenix:
@@ -341,10 +341,12 @@ class TestFullCascade(unittest.TestCase):
             if phoenix.state == State.APEX:
                 break
         
-        # Check that we visited states in correct order
-        for i, expected_state in enumerate(expected_sequence):
-            if i < len(phoenix.history):
-                self.assertEqual(phoenix.history[i], expected_state)
+        # Check that we visited states in correct order. A state can hold
+        # for several steps (MERGE holds while stress_merge is True), so
+        # compare the sequence of distinct states, not raw history.
+        visited = [s for i, s in enumerate(phoenix.history)
+                   if i == 0 or s != phoenix.history[i - 1]]
+        self.assertEqual(visited, expected_sequence)
 
 
 class TestEscapeRoute(unittest.TestCase):
