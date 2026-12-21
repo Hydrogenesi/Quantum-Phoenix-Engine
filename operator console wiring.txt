@@ -1,0 +1,21 @@
+<textarea id="state">{ "energy": 0.2, "phase": "seed" }</textarea>
+<input id="ops" value="⊕ ⊗ ⊛ △">
+<button onclick="runPhoenix()">Run Phoenix</button>
+<pre id="out"></pre>
+
+<script>
+async function runPhoenix() {
+  const state = JSON.parse(document.getElementById("state").value);
+  const ops = document.getElementById("ops").value.split(" ").filter(Boolean);
+
+  const res = await fetch("http://127.0.0.1:8001/apply-chain", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ state, ops })
+  });
+
+  const data = await res.json();
+  document.getElementById("out").textContent =
+    JSON.stringify(data, null, 2);
+}
+</script>

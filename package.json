@@ -1,0 +1,10 @@
+{
+  "name": "quantum-phoenix-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.19.2",
+    "body-parser": "^1.20.2"
+  }
+}
+
